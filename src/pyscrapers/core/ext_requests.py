@@ -1,4 +1,4 @@
-""" ext_requests.py """
+"""ext_requests.py"""
 
 import http.client
 import logging
@@ -20,7 +20,6 @@ FAIL = True
 
 
 class ExtResponse:
-
     def __init__(self, res: requests.Response) -> None:
         self.res = res
 
@@ -47,6 +46,7 @@ class ExtSession(requests.Session):
     """
     Inherit from requests.Session and add capabilities
     """
+
     def __init__(self, base: str = "") -> None:
         super().__init__()
         cookies = get_cookies()
@@ -131,7 +131,7 @@ def download(response: requests.Response, filename: str) -> None:
             for data in response.iter_content(BLOCK_SIZE):
                 progress_bar.update(len(data))
                 file_handle.write(data)
-    except (Exception, KeyboardInterrupt):
+    except Exception, KeyboardInterrupt:
         os.unlink(filename)
         raise
     progress_bar.close()

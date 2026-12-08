@@ -14,7 +14,6 @@ from pyscrapers.core.ext_lxml import setup_prefix
 from pyscrapers.core.ext_requests import ExtSession
 
 if typing.TYPE_CHECKING:
-
     from pyscrapers.core.ext_requests import ExtSession
 
 setup_prefix()
@@ -43,6 +42,7 @@ class Course:
     """
     This is an object representing one course
     """
+
     def __init__(self) -> None:
         """
         constructor
@@ -60,10 +60,9 @@ class Course:
         nice representation of this object
         :return:
         """
-        return ",".join(str(x) for x in [
-            self.number, self.name, self.instructor, self.diff,
-            self.lessons, self.resources,
-            self.videos])
+        return ",".join(
+            str(x) for x in [self.number, self.name, self.instructor, self.diff, self.lessons, self.resources, self.videos]
+        )
 
     def add_lesson(self, lesson: str) -> None:
         """
@@ -123,16 +122,16 @@ def get_courses(pages: int, *, courses: bool, session: ExtSession):
         for lesson_list in json.loads(result.content.decode())["lessonsHtml"]:
             course = Course()
             root = lxml.html.fromstring(lesson_list)
-            links = root.xpath(f"//a[re:match(@href,\"{get_link_re(courses=courses)}\")]")
+            links = root.xpath(f'//a[re:match(@href,"{get_link_re(courses=courses)}")]')
             assert len(links) == 2, len(links)
             course.number = links[0].get("href").split("/")[-1]
-            titles = root.xpath("//h2[@class=\"card-title\"]")
+            titles = root.xpath('//h2[@class="card-title"]')
             assert len(titles) == 1
             course.name = titles[0].text
-            instructors = root.xpath("//p[@class=\"card-sub-title card-instructor\"]")
+            instructors = root.xpath('//p[@class="card-sub-title card-instructor"]')
             assert len(instructors) == 1
             course.instructor = instructors[0].text
-            diffs = root.xpath("//h3[@class=\"card-difficulty\"]")
+            diffs = root.xpath('//h3[@class="card-difficulty"]')
             assert len(diffs) == 1
             course.diff = diffs[0].text.strip()
             collected_courses.append(course)
@@ -153,11 +152,11 @@ def get_course_details(course: Course, *, courses: bool, session: ExtSession):
     content = result.content.decode()
     root = lxml.html.fromstring(content)
     class_text = "course-lesson" if courses else "event-toggle download-lesson"
-    lessons = root.xpath(f"//a[@class=\"{class_text}\"]")
+    lessons = root.xpath(f'//a[@class="{class_text}"]')
     for lesson in lessons:
         lesson_num = lesson.get("href").split("/")[-1]
         course.add_lesson(lesson_num)
-    resources = root.xpath("//a[re:match(text(), \"All Course Resources\")]")
+    resources = root.xpath('//a[re:match(text(), "All Course Resources")]')
     if len(resources) == 1:
         resource = resources[0].get("href")
         course.resources = "http:" + resource

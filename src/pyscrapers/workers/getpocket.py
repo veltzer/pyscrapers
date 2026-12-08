@@ -1,5 +1,4 @@
-""" getpocket.py """
-
+"""getpocket.py"""
 
 from typing import TYPE_CHECKING
 

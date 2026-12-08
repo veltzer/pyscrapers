@@ -1,5 +1,4 @@
-""" netflix.py """
-
+"""netflix.py"""
 
 from typing import TYPE_CHECKING
 

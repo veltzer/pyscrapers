@@ -1,6 +1,7 @@
 """
 The default group of operations that pyscrapers has
 """
+
 import logging
 import shelve
 

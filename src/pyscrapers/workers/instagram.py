@@ -5,6 +5,7 @@ in it with a json object embedded in that. This json object describes the user, 
 his profile photo and the first 12 images for that user.
 If you want more you have to do a follow-up AJAX request to the server.
 """
+
 import json
 import logging
 import time
@@ -14,7 +15,6 @@ from typing import TYPE_CHECKING, Any
 import pyeventroute.route
 
 if TYPE_CHECKING:
-
     from pyscrapers.core.ext_requests import ExtSession
     from pyscrapers.core.url_set import UrlSet
 
@@ -79,10 +79,7 @@ def get_urls(logger: Logger, session: ExtSession, base: str, url_set: UrlSet, us
             }
             if end_cursor:
                 variables["after"] = end_cursor
-            params = {
-                "query_hash": query_hash,
-                "variables": json.dumps(variables)
-            }
+            params = {"query_hash": query_hash, "variables": json.dumps(variables)}
             response = session.get(url, params=params).json()
             data_user = response["data"]["user"][key]
             has_next_page = data_user["page_info"]["has_next_page"]

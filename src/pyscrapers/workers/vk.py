@@ -1,4 +1,4 @@
-""" vk.py """
+"""vk.py"""
 
 import json
 import logging
@@ -25,7 +25,7 @@ def get_my_content(r: requests.Response) -> _Element:
     """
     r.raise_for_status()
     str_content = r.content.decode(errors="ignore")
-    str_content = str_content[str_content.find("<input"):]
+    str_content = str_content[str_content.find("<input") :]
     c = str.encode("<html><body>") + str.encode(str_content) + str.encode("</body></html>")
     return lxml.html.fromstring(c)
 
@@ -34,9 +34,9 @@ def yield_json_objs_and_base(r: requests.Response):
     for x in xpath_elements(get_my_content(r), "//a[@onclick]"):
         onclick = x.attrib["onclick"]
         if onclick.startswith("return showPhoto"):
-            json_str = onclick[onclick.find("{"):onclick.rfind("}") + 1]
+            json_str = onclick[onclick.find("{") : onclick.rfind("}") + 1]
             # bas string, need fix lots of things...
-            json_str = json_str.replace("\"", "\"").replace("jumpTo", "\"jumpTo\"").replace("z:", "\"z\":")
+            json_str = json_str.replace('"', '"').replace("jumpTo", '"jumpTo"').replace("z:", '"z":')
             json_obj = json.loads(json_str)
             base = json_obj["temp"]["base"]
             if base == "":
@@ -96,7 +96,7 @@ def get_total_images(logger: logging.Logger, session: ExtSession, url: str, user
     r = session.post(url, data=data)
     root = get_my_content(r)
 
-    e_albums = xpath_elements(root, "//div[@class=\"photos_album_title_wrap\"]")
+    e_albums = xpath_elements(root, '//div[@class="photos_album_title_wrap"]')
     albums = {}
     for x in e_albums:
         ancestor = x
@@ -105,7 +105,7 @@ def get_total_images(logger: logging.Logger, session: ExtSession, url: str, user
             assert parent is not None
             ancestor = parent
         name_of_album = ancestor.attrib["id"].split("?")[0]
-        e_len = x.xpath(".//div[@class=\"photos_album_counter fl_r\"]/text()")
+        e_len = x.xpath('.//div[@class="photos_album_counter fl_r"]/text()')
         assert isinstance(e_len, list)
         albums[name_of_album] = int(str(e_len[0]))
     logger.debug(albums)

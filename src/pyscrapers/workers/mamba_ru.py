@@ -1,4 +1,4 @@
-""" mamba_ru.py """
+"""mamba_ru.py"""
 
 import json
 from typing import TYPE_CHECKING

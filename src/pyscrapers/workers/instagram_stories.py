@@ -1,5 +1,4 @@
-""" instagram_stories.py """
-
+"""instagram_stories.py"""
 
 from typing import TYPE_CHECKING
 

@@ -1,4 +1,4 @@
-""" sxyprn.py """
+"""sxyprn.py"""
 
 import tempfile
 import urllib.parse
@@ -42,14 +42,14 @@ def sxyprn_download(session: Session, logger: Logger) -> None:
         response.raise_for_status()
         root = get_html_dom_content(response)
         if num_pages is None:
-            num_pages = len(xpath_elements(root, "//div[contains(@class,\"ctrl_el\")]"))
+            num_pages = len(xpath_elements(root, '//div[contains(@class,"ctrl_el")]'))
             if num_pages == 0:
                 num_pages = 1
         if ConfigDebugUrls.save:
             with tempfile.NamedTemporaryFile(delete=False) as f:
                 logger.info("writing file [%s]", f.name)
                 f.write(get_element_as_bytes(root))
-        elements = xpath_elements(root, "//a[contains(@class,\"js-pop\")]")
+        elements = xpath_elements(root, '//a[contains(@class,"js-pop")]')
         for element in elements:
             href = element.attrib["href"]
             full_url = urllib.parse.urljoin(base_url, href)

@@ -2,7 +2,6 @@
 This module is s set of utilities for this entire project
 """
 
-
 from typing import TYPE_CHECKING, Any
 
 import lxml

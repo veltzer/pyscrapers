@@ -2,7 +2,6 @@
 download photos from facebook
 """
 
-
 import logging
 from typing import TYPE_CHECKING
 

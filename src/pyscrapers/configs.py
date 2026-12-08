@@ -1,6 +1,7 @@
 """
 All configurations for pyscrapers
 """
+
 import logging
 import os
 
@@ -11,6 +12,7 @@ class ConfigLogging(Config):
     """
     Parameters to control logging
     """
+
     loglevel = ParamCreator.create_choice(
         choice_list=[
             logging.getLevelName(logging.NOTSET),
@@ -31,6 +33,7 @@ class ConfigDebugUrls(Config):
     """
     Configure how to debug urls
     """
+
     save = ParamCreator.create_bool(
         help_string="Do you want to save urls?",
         default=False,
@@ -41,6 +44,7 @@ class ConfigDownload(Config):
     """
     Configure details about the download process
     """
+
     download_as_collecting = ParamCreator.create_bool(
         help_string="Do you want download while collecting the urls?",
         default=False,
@@ -57,7 +61,7 @@ class ConfigDownload(Config):
 
 class ConfigCookiesSource(Config):
     """
-        Configure where to get cookies from
+    Configure where to get cookies from
     """
 
     browser = ParamCreator.create_choice(
@@ -71,6 +75,7 @@ class ConfigSiteId(Config):
     """
     Parameters for downloading workers
     """
+
     site = ParamCreator.create_choice(
         choice_list=["facebook", "instagram", "travelgirls", "vk", "mamba.ru"],
         help_string="Which site to download from?",
@@ -89,6 +94,7 @@ class ConfigUser(Config):
     """
     Parameters for a user
     """
+
     user = ParamCreator.create_str(
         help_string="Which user id to user?",
     )
@@ -98,6 +104,7 @@ class ConfigYoutubeDl(Config):
     """
     Configuration for youtube downloads
     """
+
     use_archive = ParamCreator.create_bool(
         help_string="Should we use an archive?",
         default=True,
@@ -112,15 +119,15 @@ class ConfigUrl(Config):
     """
     Parameters for what url to download
     """
-    url = ParamCreator.create_str(
-        help_string="url to download"
-    )
+
+    url = ParamCreator.create_str(help_string="url to download")
 
 
 class ConfigRequests(Config):
     """
     Parameters to config the requests module
     """
+
     connect_timeout = ParamCreator.create_int_or_none(
         help_string="Timeout for connections in seconds (none means endless)",
         default=5,

@@ -18,6 +18,14 @@ src_dirs = ["tera.templates"]
 [processor.checker.ruff]
 src_dirs = ["src", "config", "tests"]
 
+# every Python file is formatted as `ruff format` formats it
+[processor.checker.script.ruff_format]
+command = "ruff"
+args = ["format", "--check"]
+src_dirs = ["src", "config", "tests"]
+src_extensions = [".py"]
+dep_inputs = [".ruff.toml"]
+
 
 [processor.checker.pyrefly]
 src_dirs = ["src", "config", "tests"]

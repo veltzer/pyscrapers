@@ -1,4 +1,4 @@
-""" json.py """
+"""json.py"""
 
 from typing import Any
 

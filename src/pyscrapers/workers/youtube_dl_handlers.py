@@ -5,6 +5,7 @@ References:
 - https://github.com/ytdl-org/youtube-dl/blob/master/README.md#embedding-youtube-dl
 - https://github.com/ytdl-org/youtube-dl/blob/3e4cedf9e8cd3157df2457df7274d0c842421945/youtube_dl/YoutubeDL.py#L137-L312
 """
+
 import logging
 
 import youtube_dl
@@ -44,8 +45,7 @@ def youtube_dl_download_urls(urls: list[str]) -> None:
         # this shuts everything down
         "nooverwrites": True,
         "ignoreerrors": True,
-        "restrict"
-        "fixup": "never",
+        "restrictfixup": "never",
         # why is this "outtmpl" here and "output" on the cmd line?
         "outtmpl": "%(title).100s-%(id)s.%(ext)s",
     }

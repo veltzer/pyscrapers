@@ -1,4 +1,4 @@
-""" url_set.py """
+"""url_set.py"""
 
 import logging
 import os
@@ -10,7 +10,8 @@ from pyscrapers.core.ext_requests import ExtSession, download
 
 
 class UrlSet:
-    """ set of urls, with no duplicates. Can be downloaded """
+    """set of urls, with no duplicates. Can be downloaded"""
+
     def __init__(self) -> None:
         """
         constructor

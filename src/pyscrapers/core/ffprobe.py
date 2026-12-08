@@ -11,7 +11,7 @@ import subprocess
 
 
 def probe(vid_file_path: str):
-    """ Give a json from ffprobe command line
+    """Give a json from ffprobe command line
 
     @vid_file_path : The absolute (full) path of the video file, string.
     """
@@ -44,8 +44,7 @@ def height(vid: str) -> int:
 
 
 def duration(vid_file_path: str) -> float:
-    """ Videos duration in seconds, return a float number
-    """
+    """Videos duration in seconds, return a float number"""
     _json = probe(vid_file_path)
 
     if "format" in _json and "duration" in _json["format"]:

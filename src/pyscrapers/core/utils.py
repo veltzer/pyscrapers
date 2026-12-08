@@ -2,7 +2,6 @@
 This module is s set of utilities for this entire project
 """
 
-
 import http.client
 import urllib.parse
 
