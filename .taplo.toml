@@ -1,0 +1,7 @@
+# taplo formatting, shared by the repos that gate `taplo fmt --check`.
+# Arrays stay as they are written (one line or one item a line); the
+# indent is a tab, as .editorconfig says for TOML.
+[formatting]
+array_auto_expand = false
+array_auto_collapse = false
+indent_string = "\t"

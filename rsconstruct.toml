@@ -59,7 +59,14 @@ dep_inputs = ["src/pyscrapers/**/*.py", "pyproject.toml", "uv.lock"]
 # ─── toml / yaml / json ──────────────────────────────────────────────────────
 
 [processor.checker.taplo]
-src_files = [".ruff.toml", ".rumdl.toml", "pyproject.toml", "rsconstruct.toml"]
+src_files = [".ruff.toml", ".rumdl.toml", ".taplo.toml", "pyproject.toml", "rsconstruct.toml"]
+
+# every TOML file is formatted as `taplo fmt` formats it (policy: .taplo.toml)
+[processor.checker.script.taplo_fmt]
+command = "taplo"
+args = ["fmt", "--check"]
+src_files = [".ruff.toml", ".rumdl.toml", ".taplo.toml", "pyproject.toml", "rsconstruct.toml"]
+dep_inputs = [".taplo.toml"]
 
 # lint the YAML files with yamllint (policy: .yamllint.yaml)
 [processor.checker.iyamllint]

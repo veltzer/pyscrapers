@@ -7,47 +7,47 @@ name = "pyscrapers"
 version = "0.0.67"
 requires-python = ">=3.14"
 authors = [
-	{ name = "Mark Veltzer", email = "mark.veltzer@gmail.com" }
+	{ name = "Mark Veltzer", email = "mark.veltzer@gmail.com" },
 ]
 maintainers = [
-	{ name = "Mark Veltzer", email = "mark.veltzer@gmail.com" }
+	{ name = "Mark Veltzer", email = "mark.veltzer@gmail.com" },
 ]
 description = "project to produce various useful scrapers"
 readme = "README.md"
 license = "MIT"
-keywords=[
-    "scrape",
-    "images",
-    "social",
-    "facebook",
-    "instagram",
-    "vk",
-    "download",
-    "pics",
+keywords = [
+	"scrape",
+	"images",
+	"social",
+	"facebook",
+	"instagram",
+	"vk",
+	"download",
+	"pics",
 ]
 classifiers = [
-    "Development Status :: 4 - Beta",
-    "Environment :: Console",
-    "Operating System :: OS Independent",
-    "Programming Language :: Python",
-    "Programming Language :: Python :: 3",
-    "Programming Language :: Python :: 3 :: Only",
-    "Programming Language :: Python :: 3.14",
-    "Topic :: Utilities",
-    "License :: OSI Approved :: MIT License",
+	"Development Status :: 4 - Beta",
+	"Environment :: Console",
+	"Operating System :: OS Independent",
+	"Programming Language :: Python",
+	"Programming Language :: Python :: 3",
+	"Programming Language :: Python :: 3 :: Only",
+	"Programming Language :: Python :: 3.14",
+	"Topic :: Utilities",
+	"License :: OSI Approved :: MIT License",
 ]
 dependencies = [
-    "lxml",
-    "requests",
-    "browser-cookie3",
-    "pytconf",
-    "pylogconf",
-    "youtube-dl",
-    "pyeventroute",
-    "fake-useragent",
-    "tqdm",
-    "beautifulsoup4",
-    "pydantic",
+	"lxml",
+	"requests",
+	"browser-cookie3",
+	"pytconf",
+	"pylogconf",
+	"youtube-dl",
+	"pyeventroute",
+	"fake-useragent",
+	"tqdm",
+	"beautifulsoup4",
+	"pydantic",
 ]
 
 [project.urls]
@@ -73,18 +73,18 @@ packages = ["src/pyscrapers"]
 
 [tool.hatch.build.targets.sdist]
 include = [
-    "src/pyscrapers/",
-    "README.md",
-    "LICENSE",
-    "pyproject.toml"
+	"src/pyscrapers/",
+	"README.md",
+	"LICENSE",
+	"pyproject.toml",
 ]
 exclude = [
-    ".gitignore",
-    ".github/",
-    "tests/",
-    "docs/",
-    "config/",
-    "*.md",
+	".gitignore",
+	".github/",
+	"tests/",
+	"docs/",
+	"config/",
+	"*.md",
 ]
 
 [tool.pyrefly]
@@ -94,8 +94,8 @@ exclude = [
 min-severity = "warn"
 python-version = "3.14"
 search-path = [
-    "src",
-    ".",
+	"src",
+	".",
 ]
 
 [tool.pyrefly.errors]
@@ -118,11 +118,11 @@ prerelease = "disallow"
 
 [dependency-groups]
 dev = [
-    "pyrefly",
-    "pytest",
-    "ruff",
-    "sphinx",
-    "lxml-stubs",
-    "types-requests",
-    "types-tqdm",
+	"pyrefly",
+	"pytest",
+	"ruff",
+	"sphinx",
+	"lxml-stubs",
+	"types-requests",
+	"types-tqdm",
 ]
